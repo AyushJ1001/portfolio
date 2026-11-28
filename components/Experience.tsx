@@ -1,6 +1,7 @@
 "use client";
 
-import { Briefcase, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Briefcase, MapPin } from "lucide-react";
 import { motion } from "motion/react";
 import {
   fadeUp,
@@ -59,6 +60,7 @@ const productExperiences = [
       "Playwright",
     ],
     current: true,
+    caseStudy: "/work/coherence-academy",
   },
   {
     role: "Freelance Software Developer",
@@ -228,6 +230,16 @@ export function Experience() {
                           </p>
                         ))}
                       </div>
+
+                      {"caseStudy" in experience && experience.caseStudy && (
+                        <Link
+                          href={experience.caseStudy}
+                          className="inline-flex items-center gap-1.5 mb-5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-light)] transition-colors duration-500"
+                        >
+                          Read the case study
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </Link>
+                      )}
 
                       <div className="flex flex-wrap gap-2">
                         {experience.skills.map((skill) => (
