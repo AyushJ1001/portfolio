@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, FlaskConical, Github, Laptop } from "lucide-react";
+import Link from "next/link";
 import { motion } from "motion/react";
 import {
   fadeUp,
@@ -18,9 +19,20 @@ type Project = {
   link?: string;
   type: "research" | "personal";
   highlight?: string;
+  caseStudy?: string;
 };
 
 const projects: Project[] = [
+  {
+    title: "Job-Search Agent",
+    date: "2026",
+    description:
+      "Daily pipeline that finds roles across 59 company boards, LinkedIn and Naukri, scores them, and has a Claude agent triage every one, tailor a Typst resume, and submit simple applications itself. Gmail sync keeps a live tracker current.",
+    technologies: ["TypeScript", "Node", "Playwright", "Gmail API", "Typst"],
+    type: "personal",
+    highlight: "AI agent",
+    caseStudy: "/work/job-search-agent",
+  },
   {
     title: "YayCamp",
     date: "2024",
@@ -287,6 +299,16 @@ function ProjectCard({
       <p className="text-zinc-400 text-sm leading-relaxed mb-5">
         {project.description}
       </p>
+
+      {project.caseStudy && (
+        <Link
+          href={project.caseStudy}
+          className="inline-flex items-center gap-1.5 mb-5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-light)] transition-colors duration-500"
+        >
+          Read the case study
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
+      )}
 
       {/* Technologies */}
       <div className="flex flex-wrap gap-2">
